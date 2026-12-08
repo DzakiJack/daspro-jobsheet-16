@@ -2,12 +2,24 @@ import java.util.Scanner;
 
 public class Percobaan2 {
     static int hitungPangkat(int x, int y) {
-        if (y == 0) {
-            return (1);
-        } else {
-            return (x * hitungPangkat(x, y - 1));
-        }
+    if (y == 0) {
+        System.out.print("1");
+        return 1;
+    } else {
+        System.out.print(x + "x");
+        return x * hitungPangkat(x, y - 1);
     }
+}
+
+    static int hitungPangkatIteratif(int x, int y) {
+    int hasil = 1;
+
+    for (int i = 1; i <= y; i++) {
+        hasil = hasil * x;
+    }
+
+    return hasil;
+}
 
     public static void main(String[] args) {
         int bilangan, pangkat;
@@ -16,8 +28,13 @@ public class Percobaan2 {
         bilangan = sc.nextInt();
         System.out.print("Pangkat: ");
         pangkat = sc.nextInt();
-        System.out.println(hitungPangkat(bilangan, pangkat));
-    
+        System.out.print("Hasil (Rekursif): ");
+        int hasil = hitungPangkat(bilangan, pangkat);
+        System.out.println(" = " + hasil);
+        System.out.print("Hasil (Iteratif): ");
+        int hasilIteratif = hitungPangkatIteratif(bilangan, pangkat);
+        System.out.println(" = " + hasilIteratif);
+
         sc.close();
     }
 }
